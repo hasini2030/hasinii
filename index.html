@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Result Management System</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f2f2f2;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      max-width: 700px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px gray;
+    }
+
+    h2 {
+      text-align: center;
+    }
+
+    input {
+      padding: 8px;
+      margin: 5px;
+      width: 30%;
+    }
+
+    button {
+      padding: 8px 15px;
+      background: green;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: darkgreen;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+    }
+
+    table, th, td {
+      border: 1px solid black;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+
+    .fail {
+      color: red;
+      font-weight: bold;
+    }
+
+    .pass {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Student Result Management System</h2>
+
+  <input type="text" id="name" placeholder="Student Name">
+  <input type="number" id="math" placeholder="Math Marks">
+  <input type="number" id="science" placeholder="Science Marks">
+  <input type="number" id="english" placeholder="English Marks">
+
+  <button onclick="addStudent()">Add Result</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Total</th>
+        <th>Percentage</th>
+        <th>Result</th>
+      </tr>
+    </thead>
+    <tbody id="resultTable"></tbody>
+  </table>
+</div>
+
+<script>
+  function addStudent() {
+    let name = document.getElementById("name").value;
+    let math = parseInt(document.getElementById("math").value);
+    let science = parseInt(document.getElementById("science").value);
+    let english = parseInt(document.getElementById("english").value);
+
+    let total = math + science + english;
+    let percentage = (total / 300) * 100;
+
+    let result = (math >= 35 && science >= 35 && english >= 35) ? "Pass" : "Fail";
+
+    let row = `<tr>
+      <td>${name}</td>
+      <td>${total}</td>
+      <td>${percentage.toFixed(2)}%</td>
+      <td class="${result === 'Pass' ? 'pass' : 'fail'}">${result}</td>
+    </tr>`;
+
+    document.getElementById("resultTable").innerHTML += row;
+
+    // clear inputs
+    document.getElementById("name").value = "";
+    document.getElementById("math").value = "";
+    document.getElementById("science").value = "";
+    document.getElementById("english").value = "";
+  }
+</script>
+
+</body>
+</html>
